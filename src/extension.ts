@@ -68,6 +68,10 @@ async function findDecimalsRecursive(
       // Questa logica ora gestisce correttamente i nomi vuoti che appaiono
       // quando il debugger "dereferenzia" un puntatore.
       let fullPath = pathPrefix;
+    
+      if (fullPath.startsWith('(')) {
+        continue;
+      }
       if (variable.name.startsWith('[')) {
         // Caso Array/Slice: mySlice[0]
         fullPath = `${pathPrefix}${variable.name}`;
